@@ -7,9 +7,6 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
-import tasklab.core.user.domain.RawPassword
-import tasklab.core.user.domain.UserEmail
-import tasklab.core.user.domain.UserName
 import tasklab.core.user.usecase.RegisterUserUseCase
 
 @RestController
@@ -23,8 +20,9 @@ class RegisterUserController(
     fun execute(
         @RequestBody request: Request
     ) {
+        // ドメインクラスに変換する時に失敗したことを型で表現する。
+        // ↑claudeのアドバイを参考にする
         // ユースケースを呼ぶ
-        // ドメインクラスに変換する
         val input = RegisterUserUseCase.Input(
             registerUser = tasklab.core.user.domain.RegisterUser.fromRegisterRequest(
                 name = request.name,
