@@ -11,19 +11,17 @@ class UserFoundByEmailJdbcAdapter(
     private val jdbcTemplate: NamedParameterJdbcTemplate
 ) : UserFoundByEmailRepositoryPort {
 
-    override fun execute(email: UserEmail): RegisterUser {
+    override fun execute(email: UserEmail): Boolean {
         val sql =
             """
-            SELECT id, email, password FROM users WHERE email = :email
+            SELECT EXISTS (SELECT 1 FROM users WHERE email = :email)
             """.trimIndent()
 
         val params =
             MapSqlParameterSource().addValue("email", email.value)
 
-        return jdbcTemplate.queryForObject(sql, params) { rs, _ ->
-            // TODO:やっぱりユーザークラスを作成すべきかも
-            RegisterUser(
-            )
-        }
+        val result = jdbcTemplate.queryForObject(sql, params, Boolean::class.java)
+
+        return result == true
     }
 }
