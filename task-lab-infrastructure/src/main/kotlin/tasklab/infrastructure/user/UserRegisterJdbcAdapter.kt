@@ -13,7 +13,7 @@ class UserRegisterJdbcAdapter(
 ) : RegisterUserRepositoryPort {
     override fun execute(newUser: NewUser) {
         val sql =
-            """"
+            """
             INSERT INTO users (name, email, password)
             VALUES (:name, :email, :password)
             """.trimIndent()

@@ -13,7 +13,7 @@ import tasklab.core.user.domain.UserEmail
 import tasklab.core.user.port.UserFoundByEmailRepositoryPort
 
 @Named
-class UserFoundByEmailDomainService(
+class EmailDuplicationCheckDomainService(
     private val userFoundByEmailRepositoryPort: UserFoundByEmailRepositoryPort
 ) {
 
@@ -23,7 +23,7 @@ class UserFoundByEmailDomainService(
         }.mapError {
             FailureUserNotFound
         }.andThen { exists ->
-            if (exists) Ok(Unit) else Err(FailureUserNotFound)
+            if (!exists) Ok(Unit) else Err(FailureUserNotFound)
         }
     }
 
