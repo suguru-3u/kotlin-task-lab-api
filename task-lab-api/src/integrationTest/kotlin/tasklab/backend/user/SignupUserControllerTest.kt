@@ -13,22 +13,20 @@ import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.post
 import tasklab.backend.MySqlContainerConfig
-import tasklab.backend.RegisterTaskControllerTest
-import tasklab.backend.user.RegisterUserController.Request
 import tools.jackson.databind.ObjectMapper
 
 @SpringBootTest
 @ApplyExtension(SpringExtension::class)
 @Import(MySqlContainerConfig::class)
 @AutoConfigureMockMvc
-class RegisterUserControllerTest(
+class SignupUserControllerTest(
     val jdbcTemplate: JdbcTemplate,
     val mockMvc: MockMvc,
     val objectMapper: ObjectMapper
 ) : FreeSpec({
-    this as RegisterUserControllerTest
+    this as SignupUserControllerTest
     "ユーザーが登録できること" {
-        val request = RegisterUserController.Request(
+        val request = SignupUserController.Request(
             name = "test",
             email = "test@test.com",
             password = "testPassword",

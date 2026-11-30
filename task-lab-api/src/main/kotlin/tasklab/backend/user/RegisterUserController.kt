@@ -11,7 +11,7 @@ import tasklab.core.user.usecase.RegisterUserUseCase
 
 @RestController
 @RequestMapping("/api/v1/auth/signup")
-class RegisterUserController(
+class SignupUserController(
     private val registerUserUseCase: RegisterUserUseCase
 ) {
 
