@@ -35,7 +35,7 @@ class RegisterUserControllerTest(
         )
 
         val beforeCount = getUser(request.email)
-        val result = mockMvc.post("/api/v1/users") {
+        val result = mockMvc.post("/api/v1/auth/signup") {
             contentType = MediaType.APPLICATION_JSON
             content = objectMapper.writeValueAsString(request)
         }

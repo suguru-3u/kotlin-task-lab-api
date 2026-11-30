@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController
 import tasklab.core.user.usecase.RegisterUserUseCase
 
 @RestController
-@RequestMapping("/api/v1/users")
+@RequestMapping("/api/v1/auth/signup")
 class RegisterUserController(
     private val registerUserUseCase: RegisterUserUseCase
 ) {
