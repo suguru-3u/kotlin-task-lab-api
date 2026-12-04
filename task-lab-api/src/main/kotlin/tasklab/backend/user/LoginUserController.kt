@@ -20,7 +20,7 @@ class LoginUserController(
 ) {
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.OK)
     fun execute(@RequestBody request: Request) {
         val input = runCatching {
             LoginUserUseCase.Input(

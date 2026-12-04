@@ -2,11 +2,12 @@ package tasklab.infrastructure.user
 
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
+import org.springframework.stereotype.Repository
 import tasklab.core.user.domain.User
 import tasklab.core.user.domain.UserEmail
-import tasklab.core.user.domain.UserName
 import tasklab.core.user.port.FoundUserByEmailRepositoryPort
 
+@Repository
 class FoundUserByEmailJdbcAdapter(
     private val jdbcTemplate: NamedParameterJdbcTemplate
 ) : FoundUserByEmailRepositoryPort {
