@@ -12,7 +12,8 @@ value class RawPassword(
 ) {
     init {
         val minLength = 15
-        require(value.isNotEmpty()) { "Password must not be empty" }
-        require(value.length < minLength) { "Password must have at least $minLength characters" }
+        require(value.isNotBlank()) { "Password must not be empty" }
+        val charCount = value.codePointCount(0, value.length)
+        require(charCount >= minLength) { "Password must have at least $minLength characters" }
     }
 }
