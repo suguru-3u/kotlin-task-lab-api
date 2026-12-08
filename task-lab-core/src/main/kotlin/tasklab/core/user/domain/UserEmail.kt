@@ -15,9 +15,6 @@ package tasklab.core.user.domain
  * - 正規化: 前後の空白を除去し、全体を小文字にする。
  *   「大文字小文字を区別しない」ルールを DB の照合順序に任せず、ドメインで明示するため。
  *   Gmail の "." 除去や "+tag" 除去はプロバイダ固有の仕様なので行わない
- *
- * 正規化は init では行えない（value を書き換えられない）ため、
- * コンストラクタを private にし、companion object の invoke 経由で生成する。
  */
 @JvmInline
 value class UserEmail private constructor(
@@ -37,7 +34,7 @@ value class UserEmail private constructor(
         operator fun invoke(raw: String): UserEmail {
             val normalized = raw.trim().lowercase()
 
-            require(normalized.isNotEmpty()) { "User email must not be empty" }
+            require(normalized.isNotBlank()) { "User email must not be empty" }
             require(normalized.length <= MAX_LENGTH) {
                 "User email must not exceed $MAX_LENGTH characters"
             }
