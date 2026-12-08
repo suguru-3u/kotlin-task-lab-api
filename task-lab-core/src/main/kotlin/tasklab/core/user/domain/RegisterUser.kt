@@ -17,7 +17,7 @@ class RegisterUser(
         ): Result<RegisterUser, Throwable> {
             return runCatching {
                 RegisterUser(
-                    name = UserName(name),
+                    name = UserName.of(name),
                     email = UserEmail(email),
                     password = RawPassword(password)
                 )

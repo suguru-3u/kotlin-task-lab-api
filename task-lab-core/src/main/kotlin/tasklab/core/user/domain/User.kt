@@ -15,7 +15,7 @@ class User private constructor(
         ): User {
             return User(
                 id = id,
-                name = UserName(name),
+                name = UserName.of(name),
                 email = UserEmail(email),
                 password = HashedPassword(password)
             )
