@@ -4,17 +4,19 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FreeSpec
 import io.kotest.datatest.withTests
 import io.kotest.matchers.shouldBe
+import tasklab.core.util.InvalidCase
+import tasklab.core.util.ValidCase
 
 class UserEmailTest : FreeSpec({
 
     "正常系" - {
         withTests(
             listOf(
-                ValidTitle(
+                ValidCase(
                     label = "全体で254文字のメールアドレス",
                     input = "a".repeat(64) + "@" + "a".repeat(63) + "." + "a".repeat(63) + "." + "a".repeat(57) + ".com",
                 ),
-                ValidTitle(
+                ValidCase(
                     label = "64文字のローカルパート",
                     input = "a".repeat(64) + "@example.com",
                 )
@@ -28,32 +30,32 @@ class UserEmailTest : FreeSpec({
     "異常系" - {
         withTests(
             listOf(
-                InvalidTitle(
+                InvalidCase(
                     label = "空文字",
                     input = "",
                     message = "User email must not be empty"
                 ),
-                InvalidTitle(
+                InvalidCase(
                     label = "空白文字",
                     input = " ",
                     message = "User email must not be empty"
                 ),
-                InvalidTitle(
+                InvalidCase(
                     label = "全体で255文字のメールアドレス",
                     input = "a".repeat(64) + "@" + "a".repeat(179) + "example.com",
                     message = "User email must not exceed 254 characters"
                 ),
-                InvalidTitle(
+                InvalidCase(
                     label = "@が二つ異常含まれるメールアドレス",
                     input = "a".repeat(64) + "@example@example.com",
                     message = "User email must contain exactly one @"
                 ),
-                InvalidTitle(
+                InvalidCase(
                     label = "65文字のローカルパート",
                     input = "a".repeat(65) + "@example.com",
                     message = "User email local part must not exceed 64 characters"
                 ),
-                InvalidTitle(
+                InvalidCase(
                     label = "不正な形式",
                     input = "invalid-email@localhost",
                     message = "User email format is invalid"
@@ -66,14 +68,3 @@ class UserEmailTest : FreeSpec({
         }
     }
 })
-
-private data class ValidTitle(
-    val label: String,
-    val input: String
-)
-
-private data class InvalidTitle(
-    val label: String,
-    val input: String,
-    val message: String
-)
